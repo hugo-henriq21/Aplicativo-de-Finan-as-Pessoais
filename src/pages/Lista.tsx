@@ -72,7 +72,7 @@ export default function Lista() {
   }, []);
 
   const years = useMemo(() => {
-    let uniqueYears: number[] = [];
+    const uniqueYears: number[] = [];
 
     listData.forEach((item) => {
       const date = new Date(item.date);

@@ -1,0 +1,70 @@
+.main-piechart{
+    width: 48%;
+    height: 320px;
+    margin: 10px 0;
+    background-color: #343c73;
+    color: #fff;
+    border-radius: 7px;
+    display: flex
+}
+
+.sideLeft-piechart{
+    padding: 30px 20px;
+
+}
+
+.sideLeft-piechart h2{
+    margin-bottom: 20px;
+}
+
+.legendContainer{
+    padding-left: 0;
+    padding-right: 15px;
+    list-style: none;
+    height: 200px;
+    overflow-y: scroll;
+      /*Formatação da Barra de Rolagem*/
+   
+}
+ .legendContainer::-webkit-scrollbar{
+    width: 10px;
+  }
+
+  /*Barrinha de dentro*/
+  .legendContainer::-webkit-scrollbar-thumb{
+    background-color: var(--scrollbar-thumb-color, #252A48);
+    border-radius: 10px;
+
+  }
+ /*Barrinha de fora*/
+  .legendContainer::-webkit-scrollbar-track{
+    background-color: #313862;
+
+  }
+
+.legend{
+    display: flex;
+    align-items: center;
+    margin-bottom: 7px;
+    font-size: 14px;
+
+}
+.legend div{
+    width: 50px;
+    height: 40px;
+    border-radius: 5px;
+
+    font-size: 18px;
+    text-align: center;
+    line-height: 40px;
+}
+.legend span{
+    margin-left: 5px;
+}
+
+.sideRight-piechart{
+    display: flex;
+    flex: 1;
+    justify-content: center;
+
+}
