@@ -43,9 +43,9 @@ export default function WalletBox({
       <div className='wallet-title'>
         <span>{title}</span>
         <h1>
+          <strong>R$</strong>
           <CountUp
           end={amount}
-          prefix={"R$"}
           separator='.'
           decimal=','
           decimals={2}

@@ -21,7 +21,7 @@ export default function header({ className }: HeaderProps) {
       <Toggle></Toggle>
       <div className='profile'>
         <h3>Olá, {emoji}</h3>
-        <span>Huguinho!</span>
+        <span>Hugo!</span>
       </div>
     </div>
   );

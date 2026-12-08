@@ -5,6 +5,7 @@ import WalletBox from "../components/WalletBox/WalletBox";
 import MessageBox from "../components/MessageBox/MessageBox";
 import PieChart from "../components/PieChart/piechart";
 import HistoryBox from "../components/HistoryBox/HistoryBox";
+import BarChartBox from "../components/BarChartBox/BarChartBox";
 
 import listofmonths from "../utils/months";
 
@@ -17,10 +18,10 @@ import "../css/DashBoard.css";
 
 export default function DashBoard() {
   const [monthSelected, setMonthSelected] = useState<string>(
-    String(new Date().getMonth() + 1)
+    String(new Date().getMonth() + 1),
   );
   const [yearSelected, setYearSelected] = useState<string>(
-    String(new Date().getFullYear())
+    String(new Date().getFullYear()),
   );
 
   const months = useMemo(() => {
@@ -158,7 +159,7 @@ export default function DashBoard() {
               amountEntry += Number(gain.amount);
             } catch {
               throw new Error(
-                "amountEntry is invalid. amountEntry must be valid number."
+                "amountEntry is invalid. amountEntry must be valid number.",
               );
             }
           }
@@ -175,7 +176,7 @@ export default function DashBoard() {
               amountOutput += Number(expense.amount);
             } catch {
               throw new Error(
-                "amountOutput is invalid. amountOutput must be valid number."
+                "amountOutput is invalid. amountOutput must be valid number.",
               );
             }
           }
@@ -198,6 +199,96 @@ export default function DashBoard() {
         );
       });
   }, [yearSelected]);
+
+  const relationExpensevesRecurrentVersusEventual = useMemo(() => {
+    let amountRecurrent = 0;
+    let amountEventual = 0;
+
+    expenses
+      .filter((expense) => {
+        const date = new Date(expense.date);
+        const year = date.getFullYear();
+        const month = date.getMonth() + 1;
+
+        return month === Number(monthSelected) && year === Number(yearSelected);
+      })
+      .forEach((expense) => {
+        if (expense.frequency === "recorrente") {
+          return (amountRecurrent += Number(expense.amount));
+        }
+
+        if (expense.frequency === "eventual") {
+          return (amountEventual += Number(expense.amount));
+        }
+      });
+
+    const total = amountRecurrent + amountEventual;
+
+    const percentRecurrent = Number(
+      ((amountRecurrent / total) * 100).toFixed(1),
+    );
+    const percentEventual = Number(((amountEventual / total) * 100).toFixed(1));
+
+    return [
+      {
+        name: "Recorrentes",
+        amount: amountRecurrent,
+        percent: percentRecurrent ? percentRecurrent : 0,
+        color: "#F7931B",
+      },
+      {
+        name: "Eventuais",
+        amount: amountEventual,
+        percent: percentEventual ? percentEventual : 0,
+        color: "#E44C4E",
+      },
+    ];
+  }, [monthSelected, yearSelected]);
+
+  const relationGainsRecurrentVersusEventual = useMemo(() => {
+    let amountRecurrent = 0;
+    let amountEventual = 0;
+
+    gains
+      .filter((gain) => {
+        const date = new Date(gain.date);
+        const year = date.getFullYear();
+        const month = date.getMonth() + 1;
+
+        return month === Number(monthSelected) && year === Number(yearSelected);
+      })
+      .forEach((gain) => {
+        if (gain.frequency === "recorrente") {
+          return (amountRecurrent += Number(gain.amount));
+        }
+
+        if (gain.frequency === "eventual") {
+          return (amountEventual += Number(gain.amount));
+        }
+      });
+
+    const total = amountRecurrent + amountEventual;
+
+    const percentRecurrent = Number(
+      ((amountRecurrent / total) * 100).toFixed(1),
+    );
+    const percentEventual = Number(((amountEventual / total) * 100).toFixed(1));
+
+    return [
+      {
+        name: "Recorrentes",
+        amount: amountRecurrent,
+        percent: percentRecurrent ? percentRecurrent : 0,
+        color: "#F7931B",
+      },
+      {
+        name: "Eventuais",
+        amount: amountEventual,
+        percent: percentEventual ? percentEventual : 0,
+        color: "#E44C4E",
+      },
+    ];
+  }, [monthSelected, yearSelected]);
 
   return (
     <div className="main-dashboard">
@@ -248,6 +339,15 @@ export default function DashBoard() {
           data={historyData}
           lineColorAmountEntry="#F7931B"
           lineColorAmountOutput="#E44C4E"
+        />
+        <BarChartBox
+          title="Saídas"
+          data={relationExpensevesRecurrentVersusEventual}
+        />
+
+        <BarChartBox
+          title="Entradas"
+          data={relationGainsRecurrentVersusEventual}
         />
       </div>
     </div>

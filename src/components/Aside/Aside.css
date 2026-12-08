@@ -53,5 +53,85 @@
     opacity:0.7 ;
 
   }
- 
+
+  .menuItemButton-aside {
+  font-size: 16px;
+  color: #4e41f0;
+  border: none;
+  background: none;
+  margin: 7px 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.menuItemButton-aside:hover {
+  opacity: 0.7;
+}
+
+.menuItemButton-aside > svg {
+  font-size: 18px;
+  margin-right: 5px;
+}
+
+/* Botão hamburguer / fechar (escondido no desktop) */
+.toggleMenu-aside {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 5px;
+  font-size: 22px;
+  background-color: #e44c4e;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  display: none;
+}
+
+.toggleMenu-aside:hover {
+  opacity: 0.7;
+}
+
+/* Responsividade de abertura e fechamento do menu */
+@media (max-width: 600px) {
+  .main-aside {
+    box-sizing: border-box;
+    padding: 15px 0 0 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 70px;
+    height: 70px;
+    overflow: hidden;
+    border: none;
+    background-color: transparent !important;
+  }
+
+  .main-aside.menu-open {
+    width: 200px;
+    height: 100vh;
+    border-right: 1px solid gray;
+  }
+
+  .main-aside.dark.menu-open {
+    background-color: #252a48 !important;
+  }
+
+  .main-aside.light.menu-open {
+    background-color: #ffffff !important;
+  }
+
+  .main-aside header .Logoimg,
+  .main-aside header span {
+    display: none;
+  }
+
+  .toggleMenu-aside {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
   

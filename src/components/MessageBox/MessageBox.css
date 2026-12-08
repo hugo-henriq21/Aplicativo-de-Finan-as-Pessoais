@@ -21,3 +21,36 @@
 .main-messageBox p{
     font: 18px;
 }
+
+/* Responsividade Tablet / Telas médias (até 770px) */
+@media (max-width: 770px) {
+  .main-messageBox {
+    width: 100%;
+  }
+
+  .main-messageBox header h1 {
+    font-size: 24px;
+  }
+
+  .main-messageBox header h1 img {
+    height: 20px;
+    width: 20px;
+  }
+
+  .main-messageBox header p,
+  .main-messageBox footer span {
+    font-size: 14px;
+  }
+}
+
+/* Responsividade Celular (até 420px) */
+@media (max-width: 420px) {
+  .main-messageBox {
+    width: 100%;
+    height: auto;
+  }
+
+  .main-messageBox header p {
+    margin-bottom: 15px;
+  }
+}

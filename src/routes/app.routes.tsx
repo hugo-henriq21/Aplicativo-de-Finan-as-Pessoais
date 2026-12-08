@@ -8,7 +8,7 @@ export default function AppRoutes() {
   return (
     <Layout>
       <Routes>
-        <Route path="/dashboard" element={<DashBoard />} />
+        <Route path="/" element={<DashBoard />} />
         <Route path="/lista/:type" element={<Lista />} />
       </Routes>
     </Layout>

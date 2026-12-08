@@ -68,3 +68,54 @@
     justify-content: center;
 
 }
+
+@media (max-width: 1345px) {
+  .sideLeft-piechart {
+    padding: 0 15px 5px;
+    margin-bottom: 7px;
+  }
+
+  .sideLeft-piechart h2 {
+    margin-top: 15px;
+    margin-bottom: 7px;
+  }
+
+  .legendContainer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .legend {
+    font-size: 14px;
+    margin: 3px 0;
+  }
+
+  .legend div {
+    height: 35px;
+    width: 42px;
+    line-height: 35px;
+    font-size: 14px;
+  }
+
+  .legend span {
+    margin-left: 7px;
+  }
+
+  .sideRight-piechart {
+    height: 100%;
+  }
+}
+
+@media (max-width: 770px) {
+  .main-piechart {
+    display: flex;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .sideLeft-piechart {
+    padding: 15px;
+    margin-bottom: 7px;
+  }
+}

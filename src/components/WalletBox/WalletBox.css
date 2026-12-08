@@ -34,3 +34,44 @@
     position: absolute;
 
 }
+
+/* Responsividade Tablet / Telas médias (até 770px) */
+@media (max-width: 770px) {
+  .main-wallet-box span {
+    font-size: 25px;
+  }
+
+  .main-wallet-box h1 {
+    word-wrap: break-word;
+    font-size: 30px;
+  }
+
+  .main-wallet-box h1 strong {
+    display: inline-block;
+    width: 100%;
+    font-size: 18px;
+  }
+}
+
+/* Responsividade Celular (até 420px) */
+@media (max-width: 420px) {
+  .main-wallet-box {
+    width: 100%;
+  }
+
+  .main-wallet-box h1 {
+    display: flex;
+  }
+
+  .main-wallet-box h1 strong {
+    position: initial;
+    width: auto;
+    font-size: 22px;
+  }
+
+  .main-wallet-box  h1 strong::after {
+    display: inline-block;
+    content: "";
+    width: 4px; /* dá um pequeno respiro entre "R$" e o número */
+  }
+}
